@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hope Foundation - NGO Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="style.css">
+
+<style>
+        /* Vibrant Color Palette */
+:root {
+            --primary-color: #2c82c9;
+            --secondary-color: #3fa9f5;
+            --dark-color: #2c3e50;
+            --light-color: #f9f9f9;
+            --text-color: #34495e;
+            --gray-color: #95a5a6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section with Animated Background */
+        .purpose-hero {
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(247, 37, 133, 0.1));
+            padding: 30px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 80px;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+
+        .purpose-hero h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+        }
+
+        .purpose-hero h1:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .purpose-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        .hero-shape {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .shape-1 {
+            top: -100px;
+            left: -100px;
+            animation: pulse 8s infinite alternate;
+        }
+
+        .shape-2 {
+            bottom: -150px;
+            right: -100px;
+            animation: pulse 12s infinite alternate-reverse;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.2); }
+        }
+
+        /* Mission & Vision Split Layout */
+        .mv-split {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 100px;
+        }
+
+        .mv-half {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+
+        .mission-content {
+            padding: 60px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .mission-content:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .vision-content {
+            padding: 60px;
+            background: var(--dark);
+            color: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vision-content:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(to right, var(--accent), #B5179E);
+        }
+
+        .mv-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .mission-content .mv-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .vision-content .mv-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .mv-text {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .mv-icon {
+            position: absolute;
+            font-size: 10rem;
+            opacity: 0.05;
+            z-index: 0;
+        }
+
+        .mission-content .mv-icon {
+            color: var(--primary);
+            bottom: -40px;
+            right: -40px;
+        }
+
+        .vision-content .mv-icon {
+            color: var(--accent);
+            top: -40px;
+            left: -40px;
+        }
+
+        /* Values Showcase */
+        .values-showcase {
+            margin-bottom: 100px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--text);
+            opacity: 0.8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .value-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .value-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+        }
+
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .value-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .value-card p {
+            color: var(--text);
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .mission-content, .vision-content {
+                padding: 40px;
+            }
+            
+            .mv-icon {
+                font-size: 8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .purpose-hero {
+                padding: 80px 0;
+                clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+            }
+            
+            .purpose-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .mv-split {
+                flex-direction: column;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .purpose-hero {
+                padding: 60px 0;
+            }
+            
+            .purpose-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .mission-content, .vision-content {
+                padding: 30px;
+            }
+            
+            .mv-title {
+                font-size: 1.8rem;
+                margin-bottom: 20px;
+            }
+            
+            .mv-text {
+                font-size: 1rem;
+            }
+            
+            .mv-icon {
+                font-size: 6rem;
+            }
+        }
+</style>
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="container">
+            <div class="marquee">
+                <span><i class="fas fa-exclamation-circle"></i> Urgent: Help families affected by recent floods. <a href="emergency.html">Donate now</a></span>
+            </div>
+            <div class="secondary-links">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-user"></i> Login</a>
+                <div class="language-selector">
+                    <select>
+                        <option>EN</option>
+                        <option>ES</option>
+                        <option>FR</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="ngo.png" alt="Hope Foundation Logo">
+                    <!--
+                    <span class="logo-tagline">Building hope since 1995</span>
+                -->
+                </a>
+                
+                <div class="header-actions">
+                    <div class="contact-info">
+                        <a href="tel:+91 7011615201" class="contact-link" style="">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>Call Us: +91 7011615201</span>
+                        </a>
+                    </div>
+                    <a href="donate.html" class="donate-btn pulse-animate1">
+                        <i class="fas fa-heart"></i> Donate Now
+                    </a>
+                    <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav" id="main-nav">
+        <div class="container">
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link active">
+                  <i class="fas fa-home"></i> Home</a></li>
+                <li class="nav-item dropdown mega-menu">
+                    <a href="about.html" class="nav-link">
+                        <i class="fas fa-info-circle"></i> About Us
+                        <i class="fas fa-chevron-down dropdown-icon"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <ul>
+                                <li><a href="mission.html"><i class="fas fa-arrow-right"></i> Mission & Vision</a></li>
+                                <li><a href="history.html"><i class="fas fa-arrow-right"></i> Our History</a></li>
+                                <li><a href="team.html"><i class="fas fa-arrow-right"></i> Leadership Team</a></li>
+                                <li><a href="partners.html"><i class="fas fa-arrow-right"></i> Partners</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="causes.html" class="nav-link">
+                        <i class="fas fa-hands-helping"></i> Our Causes
+                        <i class="fas fa-chevron-down dropdown-icon"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <ul>
+                            <li><a href="education.html"><i class="fas fa-graduation-cap"></i> Education</a></li>
+                            <li><a href="healthcare.html"><i class="fas fa-heartbeat"></i> Healthcare</a></li>
+                            <li><a href="environment.html"><i class="fas fa-leaf"></i> Environment</a></li>
+                            <li><a href="poverty.html"><i class="fas fa-home"></i> Poverty Alleviation</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="nav-item"><a href="stories.html" class="nav-link"><i class="fas fa-book-open"></i> Stories</a></li>
+                <li class="nav-item"><a href="events.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Events</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+
+    <main>
+    <!-- Hero Section -->
+    <section class="purpose-hero">
+        <div class="hero-shape shape-1"></div>
+        <div class="hero-shape shape-2"></div>
+        <div class="container">
+            <h1>Our Guiding Light</h1>
+            <p>The mission and vision that drive our work forward and inspire us to create lasting change in the communities we serve.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Mission & Vision Split Layout -->
+        <div class="mv-split">
+            <!-- Mission Half -->
+            <div class="mv-half">
+                <div class="mission-content">
+                    <i class="fas fa-bullseye mv-icon"></i>
+                    <h2 class="mv-title">Our Mission</h2>
+                    <p class="mv-text">To empower underserved communities through innovative, sustainable solutions that break the cycle of poverty and create pathways to opportunity for all.</p>
+                    <p class="mv-text">We combine grassroots understanding with evidence-based approaches to address systemic barriers to education, economic mobility, and social equity.</p>
+                </div>
+            </div>
+
+            <!-- Vision Half -->
+            <div class="mv-half">
+                <div class="vision-content">
+                    <i class="fas fa-eye mv-icon"></i>
+                    <h2 class="mv-title">Our Vision</h2>
+                    <p class="mv-text">We envision a world where every individual has the resources, support, and opportunities needed to thrive and reach their full potential.</p>
+                    <p class="mv-text">A future where communities are resilient, self-sufficient, and where no one is limited by their circumstances at birth.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Values Showcase -->
+        <div class="values-showcase">
+            <div class="section-title">
+                <h2>Our Core Values</h2>
+                <p>The principles that guide every decision we make and every action we take</p>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-hands-helping"></i></div>
+                    <h3>Empowerment</h3>
+                    <p>We equip individuals with the tools and knowledge to transform their own lives and communities.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-balance-scale"></i></div>
+                    <h3>Equity</h3>
+                    <p>We are committed to creating fair opportunities for all, especially the most vulnerable.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Integrity</h3>
+                    <p>We maintain the highest ethical standards in all our programs and operations.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-users"></i></div>
+                    <h3>Community</h3>
+                    <p>We work with communities, not for them, respecting local knowledge and leadership.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Sustainability</h3>
+                    <p>We develop solutions that create lasting change beyond our direct involvement.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3>Innovation</h3>
+                    <p>We continuously seek creative solutions to complex social challenges.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col footer-about">
+                        <div class="footer-logo">
+                        <img src="ngo.png" alt="Hope Foundation Logo">
+                        </div>
+                        <p>Hope Foundation is a registered 501(c)(3) nonprofit organization dedicated to alleviating poverty through sustainable development programs.</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-col footer-links">
+                        <h4><i class="fas fa-link"></i> Quick Links</h4>
+                        <ul>
+                            <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                            <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                            <li><a href="causes.html"><i class="fas fa-chevron-right"></i> Our Causes</a></li>
+                            <li><a href="impact.html"><i class="fas fa-chevron-right"></i> Our Impact</a></li>
+                            <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col footer-causes">
+                        <h4><i class="fas fa-hands-helping"></i> Our Causes</h4>
+                        <ul>
+                            <li><a href="education.html"><i class="fas fa-chevron-right"></i> Education</a></li>
+                            <li><a href="healthcare.html"><i class="fas fa-chevron-right"></i> Healthcare</a></li>
+                            <li><a href="environment.html"><i class="fas fa-chevron-right"></i> Environment</a></li>
+                            <li><a href="poverty.html"><i class="fas fa-chevron-right"></i> Poverty Alleviation</a></li>
+                            <li><a href="emergency.html"><i class="fas fa-chevron-right"></i> Emergency Relief</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col footer-contact">
+                        <h4><i class="fas fa-envelope"></i> Contact Us</h4>
+                        <address>
+                            <p><i class="fas fa-map-marker-alt"></i> 123 Hope Street, Compassion City</p>
+                            <p><i class="fas fa-phone-alt"></i> +1 (234) 567-890</p>
+                            <p><i class="fas fa-envelope"></i> info@hopefoundation.org</p>
+                            <p><i class="fas fa-clock"></i> Mon-Fri: 9AM-5PM EST</p>
+                        </address>
+                        
+                        <div class="footer-newsletter">
+                            <h4><i class="fas fa-newspaper"></i> Newsletter</h4>
+                            <form class="newsletter-form">
+                                <input type="email" placeholder="Your email address" required>
+                                <button type="submit">Subscribe</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <div class="copyright">
+                        &copy; 2023 Hope Foundation. All rights reserved.
+                    </div>
+                    <div class="footer-legal">
+                        <a href="privacy.html">Privacy Policy</a>
+                        <a href="terms.html">Terms of Service</a>
+                        <a href="cookies.html">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+    const mobileNavOverlay = document.getElementById('mobile-nav-overlay');
+    
+    menuToggle.addEventListener('click', function() {
+        this.classList.toggle('active');
+        mainNav.classList.toggle('active');
+        mobileNavOverlay.classList.toggle('active');
+        document.body.style.overflow = mainNav.classList.contains('active') ? 'hidden' : '';
+    });
+    
+    // Close menu when clicking on overlay
+    mobileNavOverlay.addEventListener('click', function() {
+        menuToggle.classList.remove('active');
+        mainNav.classList.remove('active');
+        this.classList.remove('active');
+        document.body.style.overflow = '';
+    });
+    
+    // Dropdown functionality for desktop and mobile
+    const dropdowns = document.querySelectorAll('.dropdown, .mega-menu');
+    
+    dropdowns.forEach(dropdown => {
+        const toggle = dropdown.querySelector('.nav-link');
+        
+        toggle.addEventListener('click', function(e) {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                dropdown.classList.toggle('active');
+                
+                // Close other dropdowns
+                dropdowns.forEach(otherDropdown => {
+                    if (otherDropdown !== dropdown && otherDropdown.classList.contains('active')) {
+                        otherDropdown.classList.remove('active');
+                    }
+                });
+            }
+        });
+    });
+    
+    // Close all dropdowns when clicking outside on mobile
+    document.addEventListener('click', function(e) {
+        if (window.innerWidth <= 992) {
+            const isClickInside = mainNav.contains(e.target) || e.target === menuToggle;
+            
+            if (!isClickInside && mainNav.classList.contains('active')) {
+                menuToggle.classList.remove('active');
+                mainNav.classList.remove('active');
+                mobileNavOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+                
+                // Close all dropdowns
+                dropdowns.forEach(dropdown => {
+                    dropdown.classList.remove('active');
+                });
+            }
+        }
+    });
+    
+    // Highlight active navigation item
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    
+    document.querySelectorAll('.nav-link').forEach(link => {
+        const linkPage = link.getAttribute('href');
+        
+        if (linkPage === currentPage) {
+            link.classList.add('active');
+            
+            // Highlight parent dropdown if exists
+            const parentDropdown = link.closest('.dropdown, .mega-menu');
+            if (parentDropdown) {
+                parentDropdown.querySelector('.nav-link').classList.add('active');
+            }
+        }
+    });
+    
+    // Make header sticky on scroll
+    const header = document.querySelector('.main-header');
+    const announcementBar = document.querySelector('.announcement-bar');
+    
+    window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 50) {
+            header.classList.add('sticky');
+            if (announcementBar) {
+                document.body.style.paddingTop = header.offsetHeight + 'px';
+            }
+        } else {
+            header.classList.remove('sticky');
+            if (announcementBar) {
+                document.body.style.paddingTop = '';
+            }
+        }
+    });
+    
+    // Handle window resize
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 992) {
+            // Reset mobile menu state
+            menuToggle.classList.remove('active');
+            mainNav.classList.remove('active');
+            mobileNavOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+            
+            // Close all dropdowns
+            dropdowns.forEach(dropdown => {
+                dropdown.classList.remove('active');
+            });
+        }
+    });
+});
+    </script>
+</body>
+</html>

@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hope Foundation - NGO Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="style.css">
+<style>
+     :root {
+            --primary-color: #2c82c9;
+            --secondary-color: #3fa9f5;
+            --dark-color: #2c3e50;
+            --light-color: #f9f9f9;
+            --text-color: #34495e;
+            --gray-color: #95a5a6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .leadership-hero {
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.08), rgba(247, 37, 133, 0.08));
+            padding: 40px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 60px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Leadership Grid - 3D Cards */
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin: 80px 0;
+            perspective: 1000px;
+        }
+
+        .leader-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .leader-card:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.12);
+        }
+
+        .leader-image {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .leader-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .leader-card:hover .leader-image img {
+            transform: scale(1.05);
+        }
+
+        .leader-badge {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .leader-content {
+            padding: 30px;
+        }
+
+        .leader-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .leader-content p.position {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .leader-content p.bio {
+            color: var(--text);
+            opacity: 0.8;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .leader-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .leader-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .leader-social a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Advisory Board Section */
+        .advisory-section {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0;
+            margin: 100px 0;
+            border-radius: 20px;
+        }
+
+        .advisory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .advisor-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .advisor-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .advisor-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+            border: 3px solid var(--primary);
+        }
+
+        .advisor-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .advisor-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .advisor-card p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .leadership-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .leadership-hero {
+                padding: 80px 0;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+            
+            .leader-image {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .leader-card {
+                max-width: 350px;
+                margin: 0 auto;
+            }
+            
+            .advisory-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+</style>
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="container">
+            <div class="marquee">
+                <span><i class="fas fa-exclamation-circle"></i> Urgent: Help families affected by recent floods. <a href="emergency.html">Donate now</a></span>
+            </div>
+            <div class="secondary-links">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-user"></i> Login</a>
+                <div class="language-selector">
+                    <select>
+                        <option>EN</option>
+                        <option>ES</option>
+                        <option>FR</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="ngo.png" alt="Hope Foundation Logo">
+                    <!--
+                    <span class="logo-tagline">Building hope since 1995</span>
+                -->
+                </a>
+                
+                <div class="header-actions">
+                    <div class="contact-info">
+                        <a href="tel:+91 7011615201" class="contact-link" style="">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>Call Us: +91 7011615201</span>
+                        </a>
+                    </div>
+                    <a href="donate.html" class="donate-btn pulse-animate">
+                        <i class="fas fa-heart"></i> Donate Now
+                    </a>
+                    <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav" id="main-nav">
+        <div class="container">
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link active">
+                  <i class="fas fa-home"></i> Home</a></li>
+                <li class="nav-item dropdown mega-menu">
+                    <a href="about.html" class="nav-link">
+                        <i class="fas fa-info-circle"></i> About Us
+                        <i class="fas fa-chevron-down dropdown-icon"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <ul>
+                                <li><a href="mission.html"><i class="fas fa-arrow-right"></i> Mission & Vision</a></li>
+                                <li><a href="history.html"><i class="fas fa-arrow-right"></i> Our History</a></li>
+                                <li><a href="team.html"><i class="fas fa-arrow-right"></i> Leadership Team</a></li>
+                                <li><a href="partners.html"><i class="fas fa-arrow-right"></i> Partners</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="causes.html" class="nav-link">
+                        <i class="fas fa-hands-helping"></i> Our Causes
+                        <i class="fas fa-chevron-down dropdown-icon"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <ul>
+                            <li><a href="education.html"><i class="fas fa-graduation-cap"></i> Education</a></li>
+                            <li><a href="healthcare.html"><i class="fas fa-heartbeat"></i> Healthcare</a></li>
+                            <li><a href="environment.html"><i class="fas fa-leaf"></i> Environment</a></li>
+                            <li><a href="poverty.html"><i class="fas fa-home"></i> Poverty Alleviation</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="nav-item"><a href="stories.html" class="nav-link"><i class="fas fa-book-open"></i> Stories</a></li>
+                <li class="nav-item"><a href="events.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Events</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+
+    <main>
+    <!-- Hero Section -->
+    <section class="leadership-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Meet Our Leadership</h1>
+                <p>The passionate individuals guiding our mission and driving meaningful change in communities worldwide.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Executive Leadership -->
+        <h2 class="section-title">Executive Team</h2>
+        <p class="section-subtitle">The dedicated professionals leading our day-to-day operations</p>
+        
+        <div class="leadership-grid">
+            <!-- Leader 1 -->
+            <div class="leader-card">
+                <div class="leader-image">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Dr. Sarah Johnson">
+                    <div class="leader-badge">Executive Director</div>
+                </div>
+                <div class="leader-content">
+                    <h3>Dr. Sarah Johnson</h3>
+                    <p class="position">Executive Director</p>
+                    <p class="bio">With 15+ years in nonprofit leadership, Sarah has expanded our reach to 15 countries while maintaining financial sustainability.</p>
+                    <div class="leader-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leader 2 -->
+            <div class="leader-card">
+                <div class="leader-image">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Michael Chen">
+                    <div class="leader-badge">Program Director</div>
+                </div>
+                <div class="leader-content">
+                    <h3>Michael Chen</h3>
+                    <p class="position">Program Director</p>
+                    <p class="bio">Michael oversees our 40+ programs with expertise in community-led development and impact measurement.</p>
+                    <div class="leader-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leader 3 -->
+            <div class="leader-card">
+                <div class="leader-image">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Amina Diallo">
+                    <div class="leader-badge">Finance Director</div>
+                </div>
+                <div class="leader-content">
+                    <h3>Amina Diallo</h3>
+                    <p class="position">Finance Director</p>
+                    <p class="bio">Amina's strategic financial management has enabled us to grow our budget by 300% while maintaining 90% program allocation.</p>
+                    <div class="leader-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Regional Directors -->
+        <h2 class="section-title">Regional Leadership</h2>
+        <p class="section-subtitle">Our on-the-ground leaders implementing programs worldwide</p>
+        
+        <div class="leadership-grid">
+            <!-- Leader 4 -->
+            <div class="leader-card">
+                <div class="leader-image">
+                    <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Carlos Mendez">
+                    <div class="leader-badge">Latin America</div>
+                </div>
+                <div class="leader-content">
+                    <h3>Carlos Mendez</h3>
+                    <p class="position">Regional Director, Latin America</p>
+                    <p class="bio">Carlos has grown our Latin America operations to serve 50,000 beneficiaries across 5 countries.</p>
+                    <div class="leader-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leader 5 -->
+            <div class="leader-card">
+                <div class="leader-image">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Nia Williams">
+                    <div class="leader-badge">Africa</div>
+                </div>
+                <div class="leader-content">
+                    <h3>Nia Williams</h3>
+                    <p class="position">Regional Director, Africa</p>
+                    <p class="bio">Nia leads our largest regional team with programs in 8 African nations focusing on education and economic empowerment.</p>
+                    <div class="leader-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leader 6 -->
+            <div class="leader-card">
+                <div class="leader-image">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Priya Patel">
+                    <div class="leader-badge">Asia</div>
+                </div>
+                <div class="leader-content">
+                    <h3>Priya Patel</h3>
+                    <p class="position">Regional Director, Asia</p>
+                    <p class="bio">Priya has pioneered our innovative education technology programs reaching remote communities across South Asia.</p>
+                    <div class="leader-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advisory Board Section -->
+        <section class="advisory-section">
+            <div class="container">
+                <h2 class="section-title" style="color: white;">Global Advisory Board</h2>
+                <p class="section-subtitle" style="color: rgba(255,255,255,0.8)">Renowned experts guiding our strategic direction</p>
+                
+                <div class="advisory-grid">
+                    <!-- Advisor 1 -->
+                    <div class="advisor-card">
+                        <div class="advisor-image">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Dr. James Wilson">
+                        </div>
+                        <h3>Dr. James Wilson</h3>
+                        <p>Global Development Expert</p>
+                        <p>Former UNDP Director with 30+ years in international development</p>
+                    </div>
+
+                    <!-- Advisor 2 -->
+                    <div class="advisor-card">
+                        <div class="advisor-image">
+                            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Maria Garcia">
+                        </div>
+                        <h3>Maria Garcia</h3>
+                        <p>Education Specialist</p>
+                        <p>Professor at Harvard Graduate School of Education</p>
+                    </div>
+
+                    <!-- Advisor 3 -->
+                    <div class="advisor-card">
+                        <div class="advisor-image">
+                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="David Kim">
+                        </div>
+                        <h3>David Kim</h3>
+                        <p>Social Entrepreneur</p>
+                        <p>Founder of multiple award-winning nonprofits</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col footer-about">
+                        <div class="footer-logo">
+                        <img src="ngo.png" alt="Hope Foundation Logo">
+                        </div>
+                        <p>Hope Foundation is a registered 501(c)(3) nonprofit organization dedicated to alleviating poverty through sustainable development programs.</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-col footer-links">
+                        <h4><i class="fas fa-link"></i> Quick Links</h4>
+                        <ul>
+                            <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                            <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                            <li><a href="causes.html"><i class="fas fa-chevron-right"></i> Our Causes</a></li>
+                            <li><a href="impact.html"><i class="fas fa-chevron-right"></i> Our Impact</a></li>
+                            <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col footer-causes">
+                        <h4><i class="fas fa-hands-helping"></i> Our Causes</h4>
+                        <ul>
+                            <li><a href="education.html"><i class="fas fa-chevron-right"></i> Education</a></li>
+                            <li><a href="healthcare.html"><i class="fas fa-chevron-right"></i> Healthcare</a></li>
+                            <li><a href="environment.html"><i class="fas fa-chevron-right"></i> Environment</a></li>
+                            <li><a href="poverty.html"><i class="fas fa-chevron-right"></i> Poverty Alleviation</a></li>
+                            <li><a href="emergency.html"><i class="fas fa-chevron-right"></i> Emergency Relief</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col footer-contact">
+                        <h4><i class="fas fa-envelope"></i> Contact Us</h4>
+                        <address>
+                            <p><i class="fas fa-map-marker-alt"></i> 123 Hope Street, Compassion City</p>
+                            <p><i class="fas fa-phone-alt"></i> +1 (234) 567-890</p>
+                            <p><i class="fas fa-envelope"></i> info@hopefoundation.org</p>
+                            <p><i class="fas fa-clock"></i> Mon-Fri: 9AM-5PM EST</p>
+                        </address>
+                        
+                        <div class="footer-newsletter">
+                            <h4><i class="fas fa-newspaper"></i> Newsletter</h4>
+                            <form class="newsletter-form">
+                                <input type="email" placeholder="Your email address" required>
+                                <button type="submit">Subscribe</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <div class="copyright">
+                        &copy; 2023 Hope Foundation. All rights reserved.
+                    </div>
+                    <div class="footer-legal">
+                        <a href="privacy.html">Privacy Policy</a>
+                        <a href="terms.html">Terms of Service</a>
+                        <a href="cookies.html">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+    const mobileNavOverlay = document.getElementById('mobile-nav-overlay');
+    
+    menuToggle.addEventListener('click', function() {
+        this.classList.toggle('active');
+        mainNav.classList.toggle('active');
+        mobileNavOverlay.classList.toggle('active');
+        document.body.style.overflow = mainNav.classList.contains('active') ? 'hidden' : '';
+    });
+    
+    // Close menu when clicking on overlay
+    mobileNavOverlay.addEventListener('click', function() {
+        menuToggle.classList.remove('active');
+        mainNav.classList.remove('active');
+        this.classList.remove('active');
+        document.body.style.overflow = '';
+    });
+    
+    // Dropdown functionality for desktop and mobile
+    const dropdowns = document.querySelectorAll('.dropdown, .mega-menu');
+    
+    dropdowns.forEach(dropdown => {
+        const toggle = dropdown.querySelector('.nav-link');
+        
+        toggle.addEventListener('click', function(e) {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                dropdown.classList.toggle('active');
+                
+                // Close other dropdowns
+                dropdowns.forEach(otherDropdown => {
+                    if (otherDropdown !== dropdown && otherDropdown.classList.contains('active')) {
+                        otherDropdown.classList.remove('active');
+                    }
+                });
+            }
+        });
+    });
+    
+    // Close all dropdowns when clicking outside on mobile
+    document.addEventListener('click', function(e) {
+        if (window.innerWidth <= 992) {
+            const isClickInside = mainNav.contains(e.target) || e.target === menuToggle;
+            
+            if (!isClickInside && mainNav.classList.contains('active')) {
+                menuToggle.classList.remove('active');
+                mainNav.classList.remove('active');
+                mobileNavOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+                
+                // Close all dropdowns
+                dropdowns.forEach(dropdown => {
+                    dropdown.classList.remove('active');
+                });
+            }
+        }
+    });
+    
+    // Highlight active navigation item
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    
+    document.querySelectorAll('.nav-link').forEach(link => {
+        const linkPage = link.getAttribute('href');
+        
+        if (linkPage === currentPage) {
+            link.classList.add('active');
+            
+            // Highlight parent dropdown if exists
+            const parentDropdown = link.closest('.dropdown, .mega-menu');
+            if (parentDropdown) {
+                parentDropdown.querySelector('.nav-link').classList.add('active');
+            }
+        }
+    });
+    
+    // Make header sticky on scroll
+    const header = document.querySelector('.main-header');
+    const announcementBar = document.querySelector('.announcement-bar');
+    
+    window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 50) {
+            header.classList.add('sticky');
+            if (announcementBar) {
+                document.body.style.paddingTop = header.offsetHeight + 'px';
+            }
+        } else {
+            header.classList.remove('sticky');
+            if (announcementBar) {
+                document.body.style.paddingTop = '';
+            }
+        }
+    });
+    
+    // Handle window resize
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 992) {
+            // Reset mobile menu state
+            menuToggle.classList.remove('active');
+            mainNav.classList.remove('active');
+            mobileNavOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+            
+            // Close all dropdowns
+            dropdowns.forEach(dropdown => {
+                dropdown.classList.remove('active');
+            });
+        }
+    });
+});
+    </script>
+</body>
+</html>

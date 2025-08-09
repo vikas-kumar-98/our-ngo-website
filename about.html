@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hope Foundation - NGO Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="style.css">
+<style>
+:root {
+            --primary-color: #2c82c9;
+            --secondary-color: #3fa9f5;
+            --dark-color: #2c3e50;
+            --light-color: #f9f9f9;
+            --text-color: #34495e;
+            --gray-color: #95a5a6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+        
+
+  /* Base Styles with Custom Properties */
+  :root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #4895ef;
+    --secondary: #7209b7;
+    --accent: #f72585;
+    --text: #2b2d42;
+    --text-light: #8d99ae;
+    --white: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+    --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Base Section Styles */
+  .about-section {
+    position: relative;
+    min-height: 100vh;
+    padding: 6rem 2rem;
+    background: linear-gradient(135deg, #f6f9fc, #e8f1f8);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow: hidden;
+  }
+
+  /* Particles Background */
+  .particles-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  /* Main Content Container */
+  .about-container {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+    z-index: 1;
+  }
+
+  /* Section Header with Gradient Text */
+  .section-header {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+
+  .gradient-text {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .gradient-word {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin: 0 0.5rem;
+    line-height: 1.2;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: var(--transition);
+  }
+
+  .section-subtitle {
+    font-size: 1.3rem;
+    color: var(--text-light);
+    font-weight: 400;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* Glass Morphism Cards Grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 6rem;
+  }
+
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    overflow: hidden;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(31, 38, 135, 0.25);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+  }
+
+  .card-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke: var(--white);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .glass-card h3 {
+    font-size: 1.5rem;
+    color: var(--white);
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .glass-card p {
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+  }
+
+  /* Globe Container for Mission Card */
+  .globe-container {
+    width: 100%;
+    height: 200px;
+    margin: 1.5rem 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Values Swiper */
+  .values-swiper {
+    height: 180px;
+    margin: 1.5rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .swiper-slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .swiper-slide h4 {
+    font-size: 1.3rem;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+  }
+
+  .swiper-slide p {
+    margin-bottom: 0;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .swiper-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 1rem 0;
+  }
+
+  .swiper-pagination::before {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transition: var(--transition);
+  }
+
+  /* Impact Chart */
+  .impact-chart {
+    width: 100%;
+    height: 180px;
+    margin: 1.5rem 0;
+    position: relative;
+  }
+
+  .impact-stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 1.5rem 0;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+  }
+
+  /* Neumorphic Buttons */
+  .neumorphic-btn {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    backdrop-filter: blur(5px);
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.1),
+                -5px -5px 10px rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .neumorphic-btn svg {
+    width: 18px;
+    height: 18px;
+    margin-left: 8px;
+    stroke: currentColor;
+    stroke-width: 2;
+    transition: var(--transition);
+  }
+
+  .neumorphic-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+    box-shadow: 8px 8px 15px rgba(0, 0, 0, 0.1),
+                -8px -8px 15px rgba(255, 255, 255, 0.05);
+  }
+
+  .neumorphic-btn:hover svg {
+    transform: translateX(5px);
+  }
+
+  /* Mission Card Specific */
+  .mission-card {
+    background: linear-gradient(135deg, rgba(67, 97, 238, 0.7), rgba(58, 12, 163, 0.5));
+  }
+
+  /* Values Card Specific */
+  .values-card {
+    background: linear-gradient(135deg, rgba(114, 9, 183, 0.7), rgba(72, 12, 168, 0.5));
+  }
+
+  /* Impact Card Specific */
+  .impact-card {
+    background: linear-gradient(135deg, rgba(247, 37, 133, 0.7), rgba(184, 15, 93, 0.5));
+  }
+
+  /* Team Section */
+  .team-section {
+    margin-top: 6rem;
+  }
+
+  .team-title {
+    text-align: center;
+    font-size: 2.2rem;
+    color: var(--text);
+    margin-bottom: 3rem;
+    font-weight: 700;
+    position: relative;
+  }
+
+  .team-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    margin: 1rem auto 0;
+    border-radius: 2px;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  /* 3D Flip Cards */
+  .flip-card {
+    perspective: 1000px;
+    height: 350px;
+  }
+
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+  }
+
+  .flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .flip-card-front {
+    background: var(--white);
+  }
+
+  .flip-card-back {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: var(--white);
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .flip-card-back h4 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .flip-card-back p {
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .member-image {
+    height: 250px;
+    overflow: hidden;
+  }
+
+  .member-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+  }
+
+  .member-info {
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .member-info h4 {
+    font-size: 1.3rem;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+
+  .member-info p {
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  .member-social {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .member-social a {
+    color: var(--white);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.2);
+    transition: var(--transition);
+  }
+
+  .member-social a:hover {
+    background: var(--white);
+    color: var(--primary);
+    transform: translateY(-3px);
+  }
+
+  .view-more-btn {
+    display: flex;
+    align-items: center;
+    margin: 0 auto;
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .view-more-btn svg {
+    width: 16px;
+    height: 16px;
+    margin-left: 8px;
+    stroke: currentColor;
+    stroke-width: 2;
+    transition: var(--transition);
+  }
+
+  .view-more-btn:hover {
+    background: var(--primary);
+    color: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(67, 97, 238, 0.2);
+  }
+
+  .view-more-btn:hover svg {
+    transform: translateY(3px);
+  }
+
+  /* Floating CTA */
+  .floating-cta {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 100;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: var(--transition);
+  }
+
+  .cta-shape {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: var(--accent);
+    border-radius: 50%;
+    top: -20px;
+    left: -20px;
+    z-index: -1;
+    animation: morph 8s ease-in-out infinite;
+  }
+
+  .cta-content {
+    background: var(--white);
+    padding: 1.5rem 2rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .cta-content p {
+    color: var(--text);
+    font-weight: 600;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .cta-btn {
+    background: var(--accent);
+    color: var(--white);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 5px 15px rgba(247, 37, 133, 0.3);
+  }
+
+  .cta-btn:hover {
+    background: #d11671;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(247, 37, 133, 0.4);
+  }
+
+  @keyframes morph {
+    0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 992px) {
+    .cards-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .glass-card {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .team-grid {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .about-section {
+      padding: 4rem 1.5rem;
+    }
+    
+    .gradient-word {
+      font-size: 2.5rem;
+    }
+    
+    .section-subtitle {
+      font-size: 1.1rem;
+    }
+    
+    .floating-cta {
+      bottom: 1rem;
+      right: 1rem;
+    }
+    
+    .cta-content {
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.5rem;
+      text-align: center;
+    }
+  }
+</style>
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="container">
+            <div class="marquee">
+                <span><i class="fas fa-exclamation-circle"></i> Urgent: Help families affected by recent floods. <a href="emergency.html">Donate now</a></span>
+            </div>
+            <div class="secondary-links">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-user"></i> Login</a>
+                <div class="language-selector">
+                    <select>
+                        <option>EN</option>
+                        <option>ES</option>
+                        <option>FR</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="ngo.png" alt="Hope Foundation Logo">
+                    <!--
+                    <span class="logo-tagline">Building hope since 1995</span>
+                -->
+                </a>
+                
+                <div class="header-actions">
+                    <div class="contact-info">
+                        <a href="tel:+91 7011615201" class="contact-link" style="">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>Call Us: +91 7011615201</span>
+                        </a>
+                    </div>
+                    <a href="donate.html" class="donate-btn pulse-animate">
+                        <i class="fas fa-heart"></i> Donate Now
+                    </a>
+                    <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav" id="main-nav">
+        <div class="container">
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link active">
+                  <i class="fas fa-home"></i> Home</a></li>
+                <li class="nav-item dropdown mega-menu">
+                    <a href="about.html" class="nav-link">
+                        <i class="fas fa-info-circle"></i> About Us
+                        <i class="fas fa-chevron-down dropdown-icon"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <ul>
+                                <li><a href="mission.html"><i class="fas fa-arrow-right"></i> Mission & Vision</a></li>
+                                <li><a href="history.html"><i class="fas fa-arrow-right"></i> Our History</a></li>
+                                <li><a href="team.html"><i class="fas fa-arrow-right"></i> Leadership Team</a></li>
+                                <li><a href="partners.html"><i class="fas fa-arrow-right"></i> Partners</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="causes.html" class="nav-link">
+                        <i class="fas fa-hands-helping"></i> Our Causes
+                        <i class="fas fa-chevron-down dropdown-icon"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <ul>
+                            <li><a href="education.html"><i class="fas fa-graduation-cap"></i> Education</a></li>
+                            <li><a href="healthcare.html"><i class="fas fa-heartbeat"></i> Healthcare</a></li>
+                            <li><a href="environment.html"><i class="fas fa-leaf"></i> Environment</a></li>
+                            <li><a href="poverty.html"><i class="fas fa-home"></i> Poverty Alleviation</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="nav-item"><a href="stories.html" class="nav-link"><i class="fas fa-book-open"></i> Stories</a></li>
+                <li class="nav-item"><a href="events.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Events</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+
+    <main>
+<!-- About Us Section with Glass Morphism & Interactive Elements -->
+<section class="about-section">
+  <!-- Floating Particles Background -->
+  <div class="particles-container" id="particles-js"></div>
+  
+  <!-- Main Content Container -->
+  <div class="about-container">
+    <!-- Header with Animated Gradient -->
+    <div class="section-header">
+      <div class="gradient-text">
+        <span class="gradient-word">Our</span>
+        <span class="gradient-word">Purpose</span>
+        <span class="gradient-word">Story</span>
+      </div>
+      <p class="section-subtitle">Committed to creating lasting change through innovative solutions</p>
+    </div>
+
+    <!-- Glass Morphism Cards -->
+    <div class="cards-grid">
+      <!-- Mission Card with Interactive Globe -->
+      <div class="glass-card mission-card">
+        <div class="card-header">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              <path d="M2 12h20"/>
+            </svg>
+          </div>
+          <h3>Global Mission</h3>
+        </div>
+        <div class="globe-container" id="mission-globe"></div>
+        <p>We operate across 3 continents to deliver sustainable solutions that address systemic inequalities and empower marginalized communities.</p>
+        <button class="neumorphic-btn">
+          <span>Explore Our Work</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Values Card with Interactive Swiper -->
+      <div class="glass-card values-card">
+        <div class="card-header">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3>Core Values</h3>
+        </div>
+        <div class="values-swiper">
+          <div class="swiper-slide">
+            <h4>Integrity</h4>
+            <p>We maintain transparency in all our operations and are accountable to our communities.</p>
+          </div>
+          <div class="swiper-slide">
+            <h4>Innovation</h4>
+            <p>We embrace creative solutions to tackle complex social challenges.</p>
+          </div>
+          <div class="swiper-slide">
+            <h4>Inclusion</h4>
+            <p>We believe everyone deserves equal opportunities regardless of background.</p>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+        <button class="neumorphic-btn">
+          <span>Our Principles</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Impact Card with Animated Chart -->
+      <div class="glass-card impact-card">
+        <div class="card-header">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </div>
+          <h3>Measurable Impact</h3>
+        </div>
+        <div class="impact-chart" id="impact-chart"></div>
+        <div class="impact-stats">
+          <div class="stat">
+            <div class="stat-value" data-count="12500">0</div>
+            <div class="stat-label">Lives Improved</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" data-count="85">0</div>
+            <div class="stat-label">Projects Completed</div>
+          </div>
+        </div>
+        <button class="neumorphic-btn">
+          <span>See Results</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Team Showcase with 3D Flip Cards -->
+    <div class="team-section">
+      <h3 class="team-title">Our Leadership Team</h3>
+      <div class="team-grid">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="member-image">
+                <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Sarah Johnson - Executive Director" loading="lazy">
+              </div>
+              <div class="member-info">
+                <h4>Sarah Johnson</h4>
+                <p>Executive Director</p>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h4>Sarah Johnson</h4>
+              <p>15+ years in nonprofit leadership. Founded our organization in 2010.</p>
+              <div class="member-social">
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="member-image">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Michael Chen - Program Director" loading="lazy">
+              </div>
+              <div class="member-info">
+                <h4>Michael Chen</h4>
+                <p>Program Director</p>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h4>Michael Chen</h4>
+              <p>Specializes in sustainable development programs across Asia and Africa.</p>
+              <div class="member-social">
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="member-image">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Priya Patel - Community Relations" loading="lazy">
+              </div>
+              <div class="member-info">
+                <h4>Priya Patel</h4>
+                <p>Community Relations</p>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h4>Priya Patel</h4>
+              <p>Leads our grassroots initiatives and local partnership development.</p>
+              <div class="member-social">
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="view-more-btn">
+        <span>Meet the Full Team</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Floating CTA with Morphing Animation -->
+    <div class="floating-cta">
+      <div class="cta-shape"></div>
+      <div class="cta-content">
+        <p>Ready to make a difference?</p>
+        <button class="cta-btn">Join Our Movement</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col footer-about">
+                        <div class="footer-logo">
+                        <img src="ngo.png" alt="Hope Foundation Logo">
+                        </div>
+                        <p>Hope Foundation is a registered 501(c)(3) nonprofit organization dedicated to alleviating poverty through sustainable development programs.</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-col footer-links">
+                        <h4><i class="fas fa-link"></i> Quick Links</h4>
+                        <ul>
+                            <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                            <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                            <li><a href="causes.html"><i class="fas fa-chevron-right"></i> Our Causes</a></li>
+                            <li><a href="impact.html"><i class="fas fa-chevron-right"></i> Our Impact</a></li>
+                            <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col footer-causes">
+                        <h4><i class="fas fa-hands-helping"></i> Our Causes</h4>
+                        <ul>
+                            <li><a href="education.html"><i class="fas fa-chevron-right"></i> Education</a></li>
+                            <li><a href="healthcare.html"><i class="fas fa-chevron-right"></i> Healthcare</a></li>
+                            <li><a href="environment.html"><i class="fas fa-chevron-right"></i> Environment</a></li>
+                            <li><a href="poverty.html"><i class="fas fa-chevron-right"></i> Poverty Alleviation</a></li>
+                            <li><a href="emergency.html"><i class="fas fa-chevron-right"></i> Emergency Relief</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col footer-contact">
+                        <h4><i class="fas fa-envelope"></i> Contact Us</h4>
+                        <address>
+                            <p><i class="fas fa-map-marker-alt"></i> 123 Hope Street, Compassion City</p>
+                            <p><i class="fas fa-phone-alt"></i> +1 (234) 567-890</p>
+                            <p><i class="fas fa-envelope"></i> info@hopefoundation.org</p>
+                            <p><i class="fas fa-clock"></i> Mon-Fri: 9AM-5PM EST</p>
+                        </address>
+                        
+                        <div class="footer-newsletter">
+                            <h4><i class="fas fa-newspaper"></i> Newsletter</h4>
+                            <form class="newsletter-form">
+                                <input type="email" placeholder="Your email address" required>
+                                <button type="submit">Subscribe</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <div class="copyright">
+                        &copy; 2023 Hope Foundation. All rights reserved.
+                    </div>
+                    <div class="footer-legal">
+                        <a href="privacy.html">Privacy Policy</a>
+                        <a href="terms.html">Terms of Service</a>
+                        <a href="cookies.html">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+<!-- Required Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.3.2/dist/echarts.min.js"></script>
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Initialize Particles.js
+    particlesJS('particles-js', {
+      "particles": {
+        "number": {
+          "value": 80,
+          "density": {
+            "enable": true,
+            "value_area": 800
+          }
+        },
+        "color": {
+          "value": "#4361ee"
+        },
+        "shape": {
+          "type": "circle",
+          "stroke": {
+            "width": 0,
+            "color": "#000000"
+          }
+        },
+        "opacity": {
+          "value": 0.3,
+          "random": true,
+          "anim": {
+            "enable": true,
+            "speed": 1,
+            "opacity_min": 0.1,
+            "sync": false
+          }
+        },
+        "size": {
+          "value": 3,
+          "random": true
+        },
+        "line_linked": {
+          "enable": true,
+          "distance": 150,
+          "color": "#4361ee",
+          "opacity": 0.2,
+          "width": 1
+        },
+        "move": {
+          "enable": true,
+          "speed": 1,
+          "direction": "none",
+          "random": true,
+          "straight": false,
+          "out_mode": "out",
+          "bounce": false,
+          "attract": {
+            "enable": false,
+            "rotateX": 600,
+            "rotateY": 1200
+          }
+        }
+      },
+      "interactivity": {
+        "detect_on": "canvas",
+        "events": {
+          "onhover": {
+            "enable": true,
+            "mode": "grab"
+          },
+          "onclick": {
+            "enable": true,
+            "mode": "push"
+          },
+          "resize": true
+        },
+        "modes": {
+          "grab": {
+            "distance": 140,
+            "line_linked": {
+              "opacity": 0.5
+            }
+          },
+          "push": {
+            "particles_nb": 4
+          }
+        }
+      },
+      "retina_detect": true
+    });
+
+    // Animate gradient text words
+    const gradientWords = document.querySelectorAll('.gradient-word');
+    gradientWords.forEach((word, index) => {
+      setTimeout(() => {
+        word.style.opacity = '1';
+        word.style.transform = 'translateY(0)';
+      }, 300 * index);
+    });
+
+    // Initialize Globe in Mission Card
+    const missionGlobe = document.getElementById('mission-globe');
+    const globeChart = echarts.init(missionGlobe);
+    
+    const option = {
+      backgroundColor: 'transparent',
+      globe: {
+        baseTexture: "https://echarts.apache.org/examples/data-gl/asset/world.topo.bathy.200401.jpg",
+        heightTexture: "https://echarts.apache.org/examples/data-gl/asset/world.topo.bathy.200401.jpg",
+        displacementScale: 0.04,
+        shading: 'realistic',
+        environment: 'https://echarts.apache.org/examples/data-gl/asset/starfield.jpg',
+        realisticMaterial: {
+          roughness: 0.9
+        },
+        postEffect: {
+          enable: true
+        },
+        light: {
+          main: {
+            intensity: 5,
+            shadow: true,
+            shadowQuality: 'high',
+            alpha: 30
+          },
+          ambientCubemap: {
+            texture: 'https://echarts.apache.org/examples/data-gl/asset/pisa.hdr',
+            exposure: 1,
+            diffuseIntensity: 0.5
+          }
+        },
+        viewControl: {
+          autoRotate: true,
+          autoRotateSpeed: 10,
+          distance: 120
+        },
+        silent: true
+      },
+      series: []
+    };
+    
+    globeChart.setOption(option);
+    
+    // Add marker points for locations
+    setTimeout(() => {
+      option.series.push({
+        type: 'scatter3D',
+        coordinateSystem: 'globe',
+        symbolSize: 12,
+        itemStyle: {
+          color: '#f72585',
+          opacity: 1
+        },
+        data: [
+          {name: 'Nairobi', value: [36.8219, -1.2921, 10]},
+          {name: 'Delhi', value: [77.2090, 28.6139, 10]},
+          {name: 'Bogota', value: [-74.0721, 4.7110, 10]},
+          {name: 'Jakarta', value: [106.8456, -6.2088, 10]}
+        ]
+      });
+      globeChart.setOption(option);
+    }, 1000);
+
+    // Initialize Impact Chart
+    const impactChart = echarts.init(document.getElementById('impact-chart'));
+    
+    impactChart.setOption({
+      backgroundColor: 'transparent',
+      grid: {
+        left: '3%',
+        right: '4%',
+        bottom: '3%',
+        containLabel: true
+      },
+      xAxis: {
+        type: 'category',
+        data: ['2015', '2016', '2017', '2018', '2019', '2020', '2021'],
+        axisLine: {
+          lineStyle: {
+            color: 'rgba(255, 255, 255, 0.5)'
+          }
+        },
+        axisLabel: {
+          color: 'rgba(255, 255, 255, 0.8)'
+        }
+      },
+      yAxis: {
+        type: 'value',
+        axisLine: {
+          lineStyle: {
+            color: 'rgba(255, 255, 255, 0.5)'
+          }
+        },
+        splitLine: {
+          lineStyle: {
+            color: 'rgba(255, 255, 255, 0.1)'
+          }
+        },
+        axisLabel: {
+          color: 'rgba(255, 255, 255, 0.8)'
+        }
+      },
+      series: [{
+        data: [120, 200, 150, 300, 450, 700, 850],
+        type: 'line',
+        smooth: true,
+        lineStyle: {
+          width: 4,
+          color: '#ffffff'
+        },
+        itemStyle: {
+          color: '#ffffff'
+        },
+        areaStyle: {
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+            { offset: 0, color: 'rgba(255, 255, 255, 0.5)' },
+            { offset: 1, color: 'rgba(255, 255, 255, 0)' }
+          ])
+        }
+      }]
+    });
+
+    // Values Swiper Functionality
+    const valuesSlides = document.querySelectorAll('.swiper-slide');
+    const swiperPagination = document.querySelector('.swiper-pagination');
+    let currentSlide = 0;
+    
+    // Create pagination dots
+    valuesSlides.forEach((_, index) => {
+      const dot = document.createElement('div');
+      dot.classList.add('swiper-dot');
+      dot.addEventListener('click', () => goToSlide(index));
+      swiperPagination.appendChild(dot);
+    });
+    
+    const dots = document.querySelectorAll('.swiper-dot');
+    dots[0].classList.add('active');
+    valuesSlides[0].style.opacity = '1';
+    
+    function goToSlide(index) {
+      valuesSlides[currentSlide].style.opacity = '0';
+      dots[currentSlide].classList.remove('active');
+      
+      currentSlide = (index + valuesSlides.length) % valuesSlides.length;
+      
+      valuesSlides[currentSlide].style.opacity = '1';
+      dots[currentSlide].classList.add('active');
+    }
+    
+    // Auto-rotate slides
+    setInterval(() => {
+      goToSlide(currentSlide + 1);
+    }, 3000);
+
+    // Animate stats counting
+    const statValues = document.querySelectorAll('.stat-value');
+    
+    const animateStats = () => {
+      statValues.forEach(stat => {
+        const target = parseInt(stat.getAttribute('data-count'));
+        const duration = 2000;
+        const step = target / (duration / 16);
+        
+        let current = 0;
+        
+        const updateCount = () => {
+          current += step;
+          if (current < target) {
+            stat.textContent = Math.floor(current);
+            requestAnimationFrame(updateCount);
+          } else {
+            stat.textContent = target;
+          }
+        };
+        
+        updateCount();
+      });
+    };
+    
+    // Show floating CTA after delay
+    setTimeout(() => {
+      document.querySelector('.floating-cta').style.transform = 'translateY(0)';
+      document.querySelector('.floating-cta').style.opacity = '1';
+    }, 3000);
+
+    // Make charts responsive
+    window.addEventListener('resize', function() {
+      globeChart.resize();
+      impactChart.resize();
+    });
+  });
+</script>
+
+
+
+
+
+
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+    const mobileNavOverlay = document.getElementById('mobile-nav-overlay');
+    
+    menuToggle.addEventListener('click', function() {
+        this.classList.toggle('active');
+        mainNav.classList.toggle('active');
+        mobileNavOverlay.classList.toggle('active');
+        document.body.style.overflow = mainNav.classList.contains('active') ? 'hidden' : '';
+    });
+    
+    // Close menu when clicking on overlay
+    mobileNavOverlay.addEventListener('click', function() {
+        menuToggle.classList.remove('active');
+        mainNav.classList.remove('active');
+        this.classList.remove('active');
+        document.body.style.overflow = '';
+    });
+    
+    // Dropdown functionality for desktop and mobile
+    const dropdowns = document.querySelectorAll('.dropdown, .mega-menu');
+    
+    dropdowns.forEach(dropdown => {
+        const toggle = dropdown.querySelector('.nav-link');
+        
+        toggle.addEventListener('click', function(e) {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                dropdown.classList.toggle('active');
+                
+                // Close other dropdowns
+                dropdowns.forEach(otherDropdown => {
+                    if (otherDropdown !== dropdown && otherDropdown.classList.contains('active')) {
+                        otherDropdown.classList.remove('active');
+                    }
+                });
+            }
+        });
+    });
+    
+    // Close all dropdowns when clicking outside on mobile
+    document.addEventListener('click', function(e) {
+        if (window.innerWidth <= 992) {
+            const isClickInside = mainNav.contains(e.target) || e.target === menuToggle;
+            
+            if (!isClickInside && mainNav.classList.contains('active')) {
+                menuToggle.classList.remove('active');
+                mainNav.classList.remove('active');
+                mobileNavOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+                
+                // Close all dropdowns
+                dropdowns.forEach(dropdown => {
+                    dropdown.classList.remove('active');
+                });
+            }
+        }
+    });
+    
+    // Highlight active navigation item
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    
+    document.querySelectorAll('.nav-link').forEach(link => {
+        const linkPage = link.getAttribute('href');
+        
+        if (linkPage === currentPage) {
+            link.classList.add('active');
+            
+            // Highlight parent dropdown if exists
+            const parentDropdown = link.closest('.dropdown, .mega-menu');
+            if (parentDropdown) {
+                parentDropdown.querySelector('.nav-link').classList.add('active');
+            }
+        }
+    });
+    
+    // Make header sticky on scroll
+    const header = document.querySelector('.main-header');
+    const announcementBar = document.querySelector('.announcement-bar');
+    
+    window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 50) {
+            header.classList.add('sticky');
+            if (announcementBar) {
+                document.body.style.paddingTop = header.offsetHeight + 'px';
+            }
+        } else {
+            header.classList.remove('sticky');
+            if (announcementBar) {
+                document.body.style.paddingTop = '';
+            }
+        }
+    });
+    
+    // Handle window resize
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 992) {
+            // Reset mobile menu state
+            menuToggle.classList.remove('active');
+            mainNav.classList.remove('active');
+            mobileNavOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+            
+            // Close all dropdowns
+            dropdowns.forEach(dropdown => {
+                dropdown.classList.remove('active');
+            });
+        }
+    });
+});
+    </script>
+</body>
+</html>

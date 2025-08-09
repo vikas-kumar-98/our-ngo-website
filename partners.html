@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hope Foundation - NGO Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="style.css">
+<style>
+        :root {
+            --primary-color: #2c82c9;
+            --secondary-color: #3fa9f5;
+            --dark-color: #2c3e50;
+            --light-color: #f9f9f9;
+            --text-color: #34495e;
+            --gray-color: #95a5a6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+        
+        /* Partner Section */
+        .partners-section {
+            background-color: var(--light-color);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary-color);
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray-color);
+            margin-bottom: 20px;
+        }
+        
+        /* Partner Filter */
+        .partner-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        /* Partners Carousel */
+        .partners-carousel {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 50px;
+        }
+        
+        .partners-track {
+            display: flex;
+            gap: 30px;
+            padding: 20px 0;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none; /* Firefox */
+        }
+        
+        .partners-track::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+        
+        .partner-card {
+            scroll-snap-align: start;
+            flex: 0 0 250px;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .partner-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .partner-logo {
+            height: 80px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .partner-logo img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            filter: grayscale(100%);
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+        
+        .partner-card:hover .partner-logo img {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+        
+        .partner-type {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        
+        .partner-info {
+            text-align: center;
+            margin-top: auto;
+        }
+        
+        .partner-name {
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--dark-color);
+        }
+        
+        .partner-desc {
+            font-size: 0.9rem;
+            color: var(--gray-color);
+            margin-bottom: 15px;
+        }
+        
+        .partner-link {
+            display: inline-block;
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        
+        .partner-link:hover {
+            color: var(--dark-color);
+            text-decoration: underline;
+        }
+        
+        /* Carousel Navigation */
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            z-index: 2;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-nav:hover {
+            opacity: 1;
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .carousel-prev {
+            left: 0;
+        }
+        
+        .carousel-next {
+            right: 0;
+        }
+        
+        /* Partner Stats */
+        .partner-stats {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 60px auto 40px;
+            max-width: 900px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            flex: 1 1 150px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray-color);
+        }
+        
+        /* CTA Section */
+        .partner-cta {
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .cta-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .cta-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .primary-btn {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .primary-btn:hover {
+            background: var(--dark-color);
+            transform: translateY(-3px);
+        }
+        
+        .secondary-btn {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .secondary-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .partner-card {
+                flex: 0 0 220px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .partner-card {
+                flex: 0 0 200px;
+                padding: 20px;
+            }
+            
+            .carousel-nav {
+                width: 35px;
+                height: 35px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .partners-section {
+                padding: 60px 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .partner-filter {
+                gap: 8px;
+            }
+            
+            .filter-btn {
+                padding: 6px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .partners-carousel {
+                padding: 0 30px;
+            }
+            
+            .partner-card {
+                flex: 0 0 180px;
+            }
+            
+            .partner-logo {
+                height: 60px;
+            }
+            
+            .stat-item {
+                flex: 1 1 120px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-btn {
+                width: 80%;
+                max-width: 250px;
+            }
+        }
+</style>
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="container">
+            <div class="marquee">
+                <span><i class="fas fa-exclamation-circle"></i> Urgent: Help families affected by recent floods. <a href="emergency.html">Donate now</a></span>
+            </div>
+            <div class="secondary-links">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-user"></i> Login</a>
+                <div class="language-selector">
+                    <select>
+                        <option>EN</option>
+                        <option>ES</option>
+                        <option>FR</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="ngo.png" alt="Hope Foundation Logo">
+                    <!--
+                    <span class="logo-tagline">Building hope since 1995</span>
+                -->
+                </a>
+                
+                <div class="header-actions">
+                    <div class="contact-info">
+                        <a href="tel:+91 7011615201" class="contact-link" style="">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>Call Us: +91 7011615201</span>
+                        </a>
+                    </div>
+                    <a href="donate.html" class="donate-btn pulse-animate">
+                        <i class="fas fa-heart"></i> Donate Now
+                    </a>
+                    <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav" id="main-nav">
+        <div class="container">
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link active">
+                  <i class="fas fa-home"></i> Home</a></li>
+                <li class="nav-item dropdown mega-menu">
+                    <a href="about.html" class="nav-link">
+                        <i class="fas fa-info-circle"></i> About Us
+                        <i class="fas fa-chevron-down dropdown-icon"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <ul>
+                                <li><a href="mission.html"><i class="fas fa-arrow-right"></i> Mission & Vision</a></li>
+                                <li><a href="history.html"><i class="fas fa-arrow-right"></i> Our History</a></li>
+                                <li><a href="team.html"><i class="fas fa-arrow-right"></i> Leadership Team</a></li>
+                                <li><a href="partners.html"><i class="fas fa-arrow-right"></i> Partners</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="causes.html" class="nav-link">
+                        <i class="fas fa-hands-helping"></i> Our Causes
+                        <i class="fas fa-chevron-down dropdown-icon"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <ul>
+                            <li><a href="education.html"><i class="fas fa-graduation-cap"></i> Education</a></li>
+                            <li><a href="healthcare.html"><i class="fas fa-heartbeat"></i> Healthcare</a></li>
+                            <li><a href="environment.html"><i class="fas fa-leaf"></i> Environment</a></li>
+                            <li><a href="poverty.html"><i class="fas fa-home"></i> Poverty Alleviation</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="nav-item"><a href="stories.html" class="nav-link"><i class="fas fa-book-open"></i> Stories</a></li>
+                <li class="nav-item"><a href="events.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Events</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+
+    <main>
+ <section class="partners-section">
+        <div class="section-header">
+            <h2 class="section-title">Our Valued Partners</h2>
+            <p class="section-subtitle">Collaboration is at the heart of our mission. Together with these organizations, we're creating meaningful change.</p>
+        </div>
+        
+        <div class="partner-filter">
+            <button class="filter-btn active" data-filter="all">All Partners</button>
+            <button class="filter-btn" data-filter="corporate">Corporate</button>
+            <button class="filter-btn" data-filter="foundation">Foundations</button>
+            <button class="filter-btn" data-filter="government">Government</button>
+            <button class="filter-btn" data-filter="ngo">NGOs</button>
+        </div>
+        
+        <div class="partners-carousel">
+            <div class="carousel-nav carousel-prev">
+                <i class="fas fa-chevron-left"></i>
+            </div>
+            
+            <div class="partners-track">
+                <!-- Partner 1 -->
+                <div class="partner-card" data-type="corporate">
+                    <span class="partner-type">Corporate</span>
+                    <div class="partner-logo">
+                        <img src="https://via.placeholder.com/150x60?text=Company+A" alt="Company A" loading="lazy">
+                    </div>
+                    <div class="partner-info">
+                        <h3 class="partner-name">Company A</h3>
+                        <p class="partner-desc">Global technology leader supporting education initiatives</p>
+                        <a href="#" class="partner-link">Learn more</a>
+                    </div>
+                </div>
+                
+                <!-- Partner 2 -->
+                <div class="partner-card" data-type="foundation">
+                    <span class="partner-type">Foundation</span>
+                    <div class="partner-logo">
+                        <img src="https://via.placeholder.com/150x60?text=Hope+Fund" alt="Hope Fund" loading="lazy">
+                    </div>
+                    <div class="partner-info">
+                        <h3 class="partner-name">Hope Fund</h3>
+                        <p class="partner-desc">Dedicated to eradicating poverty through sustainable solutions</p>
+                        <a href="#" class="partner-link">Learn more</a>
+                    </div>
+                </div>
+                
+                <!-- Partner 3 -->
+                <div class="partner-card" data-type="government">
+                    <span class="partner-type">Government</span>
+                    <div class="partner-logo">
+                        <img src="https://via.placeholder.com/150x60?text=Ministry+of+Health" alt="Ministry of Health" loading="lazy">
+                    </div>
+                    <div class="partner-info">
+                        <h3 class="partner-name">Ministry of Health</h3>
+                        <p class="partner-desc">Public health initiatives and policy support</p>
+                        <a href="#" class="partner-link">Learn more</a>
+                    </div>
+                </div>
+                
+                <!-- Partner 4 -->
+                <div class="partner-card" data-type="ngo">
+                    <span class="partner-type">NGO</span>
+                    <div class="partner-logo">
+                        <img src="https://via.placeholder.com/150x60?text=Green+Earth" alt="Green Earth" loading="lazy">
+                    </div>
+                    <div class="partner-info">
+                        <h3 class="partner-name">Green Earth</h3>
+                        <p class="partner-desc">Environmental conservation and sustainability</p>
+                        <a href="#" class="partner-link">Learn more</a>
+                    </div>
+                </div>
+                
+                <!-- Partner 5 -->
+                <div class="partner-card" data-type="corporate">
+                    <span class="partner-type">Corporate</span>
+                    <div class="partner-logo">
+                        <img src="https://via.placeholder.com/150x60?text=Company+B" alt="Company B" loading="lazy">
+                    </div>
+                    <div class="partner-info">
+                        <h3 class="partner-name">Company B</h3>
+                        <p class="partner-desc">Financial services supporting micro-entrepreneurs</p>
+                        <a href="#" class="partner-link">Learn more</a>
+                    </div>
+                </div>
+
+                                <!-- Partner 5 -->
+                <div class="partner-card" data-type="corporate">
+                    <span class="partner-type">Corporate</span>
+                    <div class="partner-logo">
+                        <img src="https://via.placeholder.com/150x60?text=Company+B" alt="Company B" loading="lazy">
+                    </div>
+                    <div class="partner-info">
+                        <h3 class="partner-name">Company B</h3>
+                        <p class="partner-desc">Financial services supporting micro-entrepreneurs</p>
+                        <a href="#" class="partner-link">Learn more</a>
+                    </div>
+                </div>
+                
+                <!-- Partner 6 -->
+                <div class="partner-card" data-type="foundation">
+                    <span class="partner-type">Foundation</span>
+                    <div class="partner-logo">
+                        <img src="https://via.placeholder.com/150x60?text=Future+Leaders" alt="Future Leaders" loading="lazy">
+                    </div>
+                    <div class="partner-info">
+                        <h3 class="partner-name">Future Leaders</h3>
+                        <p class="partner-desc">Empowering youth through education and mentorship</p>
+                        <a href="#" class="partner-link">Learn more</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="carousel-nav carousel-next">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+        
+        <div class="partner-stats">
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Active Partnerships</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">$10M+</div>
+                <div class="stat-label">Funding Secured</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">15</div>
+                <div class="stat-label">Countries</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Commitment</div>
+            </div>
+        </div>
+        
+        <div class="partner-cta">
+            <h3 class="cta-title">Become Our Partner</h3>
+            <div class="cta-buttons">
+                <a href="#" class="cta-btn primary-btn">Partner With Us</a>
+                <a href="#" class="cta-btn secondary-btn">View Partnership Opportunities</a>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col footer-about">
+                        <div class="footer-logo">
+                        <img src="ngo.png" alt="Hope Foundation Logo">
+                        </div>
+                        <p>Hope Foundation is a registered 501(c)(3) nonprofit organization dedicated to alleviating poverty through sustainable development programs.</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-col footer-links">
+                        <h4><i class="fas fa-link"></i> Quick Links</h4>
+                        <ul>
+                            <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                            <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                            <li><a href="causes.html"><i class="fas fa-chevron-right"></i> Our Causes</a></li>
+                            <li><a href="impact.html"><i class="fas fa-chevron-right"></i> Our Impact</a></li>
+                            <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col footer-causes">
+                        <h4><i class="fas fa-hands-helping"></i> Our Causes</h4>
+                        <ul>
+                            <li><a href="education.html"><i class="fas fa-chevron-right"></i> Education</a></li>
+                            <li><a href="healthcare.html"><i class="fas fa-chevron-right"></i> Healthcare</a></li>
+                            <li><a href="environment.html"><i class="fas fa-chevron-right"></i> Environment</a></li>
+                            <li><a href="poverty.html"><i class="fas fa-chevron-right"></i> Poverty Alleviation</a></li>
+                            <li><a href="emergency.html"><i class="fas fa-chevron-right"></i> Emergency Relief</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col footer-contact">
+                        <h4><i class="fas fa-envelope"></i> Contact Us</h4>
+                        <address>
+                            <p><i class="fas fa-map-marker-alt"></i> 123 Hope Street, Compassion City</p>
+                            <p><i class="fas fa-phone-alt"></i> +1 (234) 567-890</p>
+                            <p><i class="fas fa-envelope"></i> info@hopefoundation.org</p>
+                            <p><i class="fas fa-clock"></i> Mon-Fri: 9AM-5PM EST</p>
+                        </address>
+                        
+                        <div class="footer-newsletter">
+                            <h4><i class="fas fa-newspaper"></i> Newsletter</h4>
+                            <form class="newsletter-form">
+                                <input type="email" placeholder="Your email address" required>
+                                <button type="submit">Subscribe</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <div class="copyright">
+                        &copy; 2023 Hope Foundation. All rights reserved.
+                    </div>
+                    <div class="footer-legal">
+                        <a href="privacy.html">Privacy Policy</a>
+                        <a href="terms.html">Terms of Service</a>
+                        <a href="cookies.html">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+ <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Filter functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const partnerCards = document.querySelectorAll('.partner-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    const filterValue = button.getAttribute('data-filter');
+                    
+                    // Filter cards
+                    partnerCards.forEach(card => {
+                        if (filterValue === 'all' || card.getAttribute('data-type') === filterValue) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Carousel navigation
+            const track = document.querySelector('.partners-track');
+            const prevBtn = document.querySelector('.carousel-prev');
+            const nextBtn = document.querySelector('.carousel-next');
+            const cardWidth = document.querySelector('.partner-card').offsetWidth;
+            const gap = 30; // Same as gap in CSS
+            
+            nextBtn.addEventListener('click', () => {
+                track.scrollBy({
+                    left: cardWidth + gap,
+                    behavior: 'smooth'
+                });
+            });
+            
+            prevBtn.addEventListener('click', () => {
+                track.scrollBy({
+                    left: -(cardWidth + gap),
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Animate stats on scroll into view
+            const statItems = document.querySelectorAll('.stat-item');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateValue(entry.target.querySelector('.stat-number'), 0, parseInt(entry.target.querySelector('.stat-number').textContent.replace(/\D/g,'')), 1500);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            statItems.forEach(item => {
+                observer.observe(item);
+            });
+            
+            // Number animation function
+            function animateValue(el, start, end, duration) {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    const value = Math.floor(progress * (end - start) + start);
+                    el.textContent = end >= 1000 ? `${value.toLocaleString()}+` : (el.textContent.includes('%') ? `${value}%` : value;
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                };
+                window.requestAnimationFrame(step);
+            }
+        });
+    </script>
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+    const mobileNavOverlay = document.getElementById('mobile-nav-overlay');
+    
+    menuToggle.addEventListener('click', function() {
+        this.classList.toggle('active');
+        mainNav.classList.toggle('active');
+        mobileNavOverlay.classList.toggle('active');
+        document.body.style.overflow = mainNav.classList.contains('active') ? 'hidden' : '';
+    });
+    
+    // Close menu when clicking on overlay
+    mobileNavOverlay.addEventListener('click', function() {
+        menuToggle.classList.remove('active');
+        mainNav.classList.remove('active');
+        this.classList.remove('active');
+        document.body.style.overflow = '';
+    });
+    
+    // Dropdown functionality for desktop and mobile
+    const dropdowns = document.querySelectorAll('.dropdown, .mega-menu');
+    
+    dropdowns.forEach(dropdown => {
+        const toggle = dropdown.querySelector('.nav-link');
+        
+        toggle.addEventListener('click', function(e) {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                dropdown.classList.toggle('active');
+                
+                // Close other dropdowns
+                dropdowns.forEach(otherDropdown => {
+                    if (otherDropdown !== dropdown && otherDropdown.classList.contains('active')) {
+                        otherDropdown.classList.remove('active');
+                    }
+                });
+            }
+        });
+    });
+    
+    // Close all dropdowns when clicking outside on mobile
+    document.addEventListener('click', function(e) {
+        if (window.innerWidth <= 992) {
+            const isClickInside = mainNav.contains(e.target) || e.target === menuToggle;
+            
+            if (!isClickInside && mainNav.classList.contains('active')) {
+                menuToggle.classList.remove('active');
+                mainNav.classList.remove('active');
+                mobileNavOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+                
+                // Close all dropdowns
+                dropdowns.forEach(dropdown => {
+                    dropdown.classList.remove('active');
+                });
+            }
+        }
+    });
+    
+    // Highlight active navigation item
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    
+    document.querySelectorAll('.nav-link').forEach(link => {
+        const linkPage = link.getAttribute('href');
+        
+        if (linkPage === currentPage) {
+            link.classList.add('active');
+            
+            // Highlight parent dropdown if exists
+            const parentDropdown = link.closest('.dropdown, .mega-menu');
+            if (parentDropdown) {
+                parentDropdown.querySelector('.nav-link').classList.add('active');
+            }
+        }
+    });
+    
+    // Make header sticky on scroll
+    const header = document.querySelector('.main-header');
+    const announcementBar = document.querySelector('.announcement-bar');
+    
+    window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 50) {
+            header.classList.add('sticky');
+            if (announcementBar) {
+                document.body.style.paddingTop = header.offsetHeight + 'px';
+            }
+        } else {
+            header.classList.remove('sticky');
+            if (announcementBar) {
+                document.body.style.paddingTop = '';
+            }
+        }
+    });
+    
+    // Handle window resize
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 992) {
+            // Reset mobile menu state
+            menuToggle.classList.remove('active');
+            mainNav.classList.remove('active');
+            mobileNavOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+            
+            // Close all dropdowns
+            dropdowns.forEach(dropdown => {
+                dropdown.classList.remove('active');
+            });
+        }
+    });
+});
+    </script>
+</body>
+</html>

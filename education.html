@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hope Foundation - NGO Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="style.css">
+<style>
+        /* Global Styles */
+       :root {
+            --primary-color: #2c82c9;
+            --secondary-color: #3fa9f5;
+            --dark-color: #2c3e50;
+            --light-color: #f9f9f9;
+            --text-color: #34495e;
+            --gray-color: #95a5a6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+        
+        .container1 {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 20px auto;
+        }
+        
+        /* Education Section */
+        .education-section {
+            padding: 20px 0;
+        }
+        
+        /* Programs Grid */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .program-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .program-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .program-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .program-card:hover .program-img img {
+            transform: scale(1.1);
+        }
+        
+        .program-content {
+            padding: 25px;
+        }
+        
+        .program-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .program-content p {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+        
+        .program-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .program-meta span {
+            display: flex;
+            align-items: center;
+            color: #7f8c8d;
+        }
+        
+        .program-meta i {
+            margin-right: 5px;
+            color: var(--secondary);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        /* Impact Section */
+        .impact-section {
+            background: var(--primary);
+            color: white;
+            padding: 60px 0;
+            margin: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .impact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+            opacity: 0.1;
+        }
+        
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            position: relative;
+        }
+        
+        .impact-card {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .impact-card i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .impact-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .impact-card p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            margin: 60px 0;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 5rem;
+            color: rgba(52, 152, 219, 0.1);
+            font-family: serif;
+            line-height: 1;
+        }
+        
+        .testimonial-content {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 20px;
+            font-style: italic;
+            color: #555;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            border-radius: 10px;
+            margin: 60px 0;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .cta-btn {
+            background: white;
+            color: var(--secondary);
+        }
+        
+        .cta-btn:hover {
+            background: rgba(255,255,255,0.9);
+        }
+        
+        .cta-btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .cta-btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+</style>
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="container">
+            <div class="marquee">
+                <span><i class="fas fa-exclamation-circle"></i> Urgent: Help families affected by recent floods. <a href="emergency.html">Donate now</a></span>
+            </div>
+            <div class="secondary-links">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-user"></i> Login</a>
+                <div class="language-selector">
+                    <select>
+                        <option>EN</option>
+                        <option>ES</option>
+                        <option>FR</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="ngo.png" alt="Hope Foundation Logo">
+                    <!--
+                    <span class="logo-tagline">Building hope since 1995</span>
+                -->
+                </a>
+                
+                <div class="header-actions">
+                    <div class="contact-info">
+                        <a href="tel:+91 7011615201" class="contact-link" style="">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>Call Us: +91 7011615201</span>
+                        </a>
+                    </div>
+                    <a href="donate.html" class="donate-btn pulse-animate">
+                        <i class="fas fa-heart"></i> Donate Now
+                    </a>
+                    <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav" id="main-nav">
+        <div class="container">
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link active">
+                  <i class="fas fa-home"></i> Home</a></li>
+                <li class="nav-item dropdown mega-menu">
+                    <a href="about.html" class="nav-link">
+                        <i class="fas fa-info-circle"></i> About Us
+                        <i class="fas fa-chevron-down dropdown-icon"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <ul>
+                                <li><a href="mission.html"><i class="fas fa-arrow-right"></i> Mission & Vision</a></li>
+                                <li><a href="history.html"><i class="fas fa-arrow-right"></i> Our History</a></li>
+                                <li><a href="team.html"><i class="fas fa-arrow-right"></i> Leadership Team</a></li>
+                                <li><a href="partners.html"><i class="fas fa-arrow-right"></i> Partners</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="causes.html" class="nav-link">
+                        <i class="fas fa-hands-helping"></i> Our Causes
+                        <i class="fas fa-chevron-down dropdown-icon"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <ul>
+                            <li><a href="education.html"><i class="fas fa-graduation-cap"></i> Education</a></li>
+                            <li><a href="healthcare.html"><i class="fas fa-heartbeat"></i> Healthcare</a></li>
+                            <li><a href="environment.html"><i class="fas fa-leaf"></i> Environment</a></li>
+                            <li><a href="poverty.html"><i class="fas fa-home"></i> Poverty Alleviation</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="nav-item"><a href="stories.html" class="nav-link"><i class="fas fa-book-open"></i> Stories</a></li>
+                <li class="nav-item"><a href="events.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Events</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+
+    <main>
+  <section class="education-section">
+        <div class="container1">
+            <div class="section-title">
+                <h2>Our Education Initiatives</h2>
+                <p>Empowering communities through education, skill development, and lifelong learning opportunities for all ages.</p>
+            </div>
+            
+            <!-- Education Programs -->
+            <div class="programs-grid">
+                <!-- Program 1 -->
+                <div class="program-card">
+                    <div class="program-img">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Children Learning">
+                    </div>
+                    <div class="program-content">
+                        <h3>Primary Education for All</h3>
+                        <p>Ensuring access to quality primary education for children in underserved communities through school construction, teacher training, and scholarship programs.</p>
+                        <div class="program-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> 12 Locations</span>
+                            <span><i class="fas fa-users"></i> 5,000+ Beneficiaries</span>
+                        </div>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Program 2 -->
+                <div class="program-card">
+                    <div class="program-img">
+                        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Adult Education">
+                    </div>
+                    <div class="program-content">
+                        <h3>Adult Literacy Program</h3>
+                        <p>Empowering adults with basic literacy and numeracy skills to improve their employment opportunities and daily lives.</p>
+                        <div class="program-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> 8 Locations</span>
+                            <span><i class="fas fa-users"></i> 2,300+ Graduates</span>
+                        </div>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Program 3 -->
+                <div class="program-card">
+                    <div class="program-img">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="STEM Education">
+                    </div>
+                    <div class="program-content">
+                        <h3>STEM for Girls</h3>
+                        <p>Encouraging young women to pursue careers in science, technology, engineering and mathematics through mentorship and hands-on learning.</p>
+                        <div class="program-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> 5 Locations</span>
+                            <span><i class="fas fa-users"></i> 800+ Participants</span>
+                        </div>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Impact Section -->
+            <div class="impact-section">
+                <div class="container">
+                    <div class="section-title">
+                        <h2 style="color: white;">Our Impact</h2>
+                        <p style="color: rgba(255,255,255,0.8)">The difference we're making together in communities across the region</p>
+                    </div>
+                    
+                    <div class="impact-grid">
+                        <div class="impact-card">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h3>15,000+</h3>
+                            <p>Children receiving quality education</p>
+                        </div>
+                        
+                        <div class="impact-card">
+                            <i class="fas fa-school"></i>
+                            <h3>42</h3>
+                            <p>Schools built or renovated</p>
+                        </div>
+                        
+                        <div class="impact-card">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <h3>650+</h3>
+                            <p>Teachers trained</p>
+                        </div>
+                        
+                        <div class="impact-card">
+                            <i class="fas fa-book-open"></i>
+                            <h3>10,000+</h3>
+                            <p>Books distributed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Testimonials -->
+            <div class="testimonials">
+                <div class="section-title">
+                    <h2>Success Stories</h2>
+                    <p>Hear from those whose lives have been transformed through our programs</p>
+                </div>
+                
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>Because of the adult literacy program, I can now read to my children and help them with their homework. I've also been able to start a small business with the skills I learned.</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-img">
+                                <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Maria Gonzalez">
+                            </div>
+                            <div class="author-info">
+                                <h4>Maria Gonzalez</h4>
+                                <p>Literacy Program Graduate</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>The STEM for Girls program showed me that women can excel in technology. I'm now studying computer science at university with a full scholarship.</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-img">
+                                <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Aisha Mohammed">
+                            </div>
+                            <div class="author-info">
+                                <h4>Aisha Mohammed</h4>
+                                <p>STEM Program Alumna</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>As a teacher in one of the schools supported by this NGO, I've seen firsthand how their training programs have transformed our ability to educate children effectively.</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-img">
+                                <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="David Wilson">
+                            </div>
+                            <div class="author-info">
+                                <h4>David Wilson</h4>
+                                <p>Teacher Training Participant</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Call to Action -->
+            <div class="cta-section">
+                <h2>Join Us in Transforming Lives Through Education</h2>
+                <p>Your support can help us reach more communities and create lasting change through education. Whether you volunteer, donate, or spread the word, you're making a difference.</p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn cta-btn">Donate Now</a>
+                    <a href="#" class="btn cta-btn-outline">Volunteer</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col footer-about">
+                        <div class="footer-logo">
+                        <img src="ngo.png" alt="Hope Foundation Logo">
+                        </div>
+                        <p>Hope Foundation is a registered 501(c)(3) nonprofit organization dedicated to alleviating poverty through sustainable development programs.</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-col footer-links">
+                        <h4><i class="fas fa-link"></i> Quick Links</h4>
+                        <ul>
+                            <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                            <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                            <li><a href="causes.html"><i class="fas fa-chevron-right"></i> Our Causes</a></li>
+                            <li><a href="impact.html"><i class="fas fa-chevron-right"></i> Our Impact</a></li>
+                            <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col footer-causes">
+                        <h4><i class="fas fa-hands-helping"></i> Our Causes</h4>
+                        <ul>
+                            <li><a href="education.html"><i class="fas fa-chevron-right"></i> Education</a></li>
+                            <li><a href="healthcare.html"><i class="fas fa-chevron-right"></i> Healthcare</a></li>
+                            <li><a href="environment.html"><i class="fas fa-chevron-right"></i> Environment</a></li>
+                            <li><a href="poverty.html"><i class="fas fa-chevron-right"></i> Poverty Alleviation</a></li>
+                            <li><a href="emergency.html"><i class="fas fa-chevron-right"></i> Emergency Relief</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col footer-contact">
+                        <h4><i class="fas fa-envelope"></i> Contact Us</h4>
+                        <address>
+                            <p><i class="fas fa-map-marker-alt"></i> 123 Hope Street, Compassion City</p>
+                            <p><i class="fas fa-phone-alt"></i> +1 (234) 567-890</p>
+                            <p><i class="fas fa-envelope"></i> info@hopefoundation.org</p>
+                            <p><i class="fas fa-clock"></i> Mon-Fri: 9AM-5PM EST</p>
+                        </address>
+                        
+                        <div class="footer-newsletter">
+                            <h4><i class="fas fa-newspaper"></i> Newsletter</h4>
+                            <form class="newsletter-form">
+                                <input type="email" placeholder="Your email address" required>
+                                <button type="submit">Subscribe</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <div class="copyright">
+                        &copy; 2023 Hope Foundation. All rights reserved.
+                    </div>
+                    <div class="footer-legal">
+                        <a href="privacy.html">Privacy Policy</a>
+                        <a href="terms.html">Terms of Service</a>
+                        <a href="cookies.html">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+    const mobileNavOverlay = document.getElementById('mobile-nav-overlay');
+    
+    menuToggle.addEventListener('click', function() {
+        this.classList.toggle('active');
+        mainNav.classList.toggle('active');
+        mobileNavOverlay.classList.toggle('active');
+        document.body.style.overflow = mainNav.classList.contains('active') ? 'hidden' : '';
+    });
+    
+    // Close menu when clicking on overlay
+    mobileNavOverlay.addEventListener('click', function() {
+        menuToggle.classList.remove('active');
+        mainNav.classList.remove('active');
+        this.classList.remove('active');
+        document.body.style.overflow = '';
+    });
+    
+    // Dropdown functionality for desktop and mobile
+    const dropdowns = document.querySelectorAll('.dropdown, .mega-menu');
+    
+    dropdowns.forEach(dropdown => {
+        const toggle = dropdown.querySelector('.nav-link');
+        
+        toggle.addEventListener('click', function(e) {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                dropdown.classList.toggle('active');
+                
+                // Close other dropdowns
+                dropdowns.forEach(otherDropdown => {
+                    if (otherDropdown !== dropdown && otherDropdown.classList.contains('active')) {
+                        otherDropdown.classList.remove('active');
+                    }
+                });
+            }
+        });
+    });
+    
+    // Close all dropdowns when clicking outside on mobile
+    document.addEventListener('click', function(e) {
+        if (window.innerWidth <= 992) {
+            const isClickInside = mainNav.contains(e.target) || e.target === menuToggle;
+            
+            if (!isClickInside && mainNav.classList.contains('active')) {
+                menuToggle.classList.remove('active');
+                mainNav.classList.remove('active');
+                mobileNavOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+                
+                // Close all dropdowns
+                dropdowns.forEach(dropdown => {
+                    dropdown.classList.remove('active');
+                });
+            }
+        }
+    });
+    
+    // Highlight active navigation item
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    
+    document.querySelectorAll('.nav-link').forEach(link => {
+        const linkPage = link.getAttribute('href');
+        
+        if (linkPage === currentPage) {
+            link.classList.add('active');
+            
+            // Highlight parent dropdown if exists
+            const parentDropdown = link.closest('.dropdown, .mega-menu');
+            if (parentDropdown) {
+                parentDropdown.querySelector('.nav-link').classList.add('active');
+            }
+        }
+    });
+    
+    // Make header sticky on scroll
+    const header = document.querySelector('.main-header');
+    const announcementBar = document.querySelector('.announcement-bar');
+    
+    window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 50) {
+            header.classList.add('sticky');
+            if (announcementBar) {
+                document.body.style.paddingTop = header.offsetHeight + 'px';
+            }
+        } else {
+            header.classList.remove('sticky');
+            if (announcementBar) {
+                document.body.style.paddingTop = '';
+            }
+        }
+    });
+    
+    // Handle window resize
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 992) {
+            // Reset mobile menu state
+            menuToggle.classList.remove('active');
+            mainNav.classList.remove('active');
+            mobileNavOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+            
+            // Close all dropdowns
+            dropdowns.forEach(dropdown => {
+                dropdown.classList.remove('active');
+            });
+        }
+    });
+});
+    </script>
+</body>
+</html>
